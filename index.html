@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Promedio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe4f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .contenedor {
+      background-color: #fff0f6;
+      border: 2px solid #f48fb1;
+      border-radius: 16px;
+      padding: 30px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(244, 143, 177, 0.3);
+    }
+
+    h1 {
+      color: #c2185b;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      color: #880e4f;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #f48fb1;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-top: 4px;
+      background: #fff;
+      color: #333;
+      box-sizing: border-box;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #e91e8c;
+    }
+
+    .botones {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #btn-calcular {
+      background-color: #e91e8c;
+      color: white;
+    }
+
+    #btn-limpiar {
+      background-color: #f8bbd0;
+      color: #880e4f;
+    }
+
+    #resultado {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background-color: #fce4ec;
+      border: 1px solid #f48fb1;
+    }
+
+    #resultado p {
+      margin: 4px 0;
+      color: #880e4f;
+      font-size: 1rem;
+    }
+
+    #resultado .promedio {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #c2185b;
+    }
+
+    #error {
+      display: none;
+      color: #b71c1c;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="contenedor">
+  <h1>🎀 Calculadora de Promedio</h1>
+
+  <label>Nota 1</label>
+  <input type="number" id="n1" min="0" max="20" placeholder="0 - 20" />
+
+  <label>Nota 2</label>
+  <input type="number" id="n2" min="0" max="20" placeholder="0 - 20" />
+
+  <label>Nota 3</label>
+  <input type="number" id="n3" min="0" max="20" placeholder="0 - 20" />
+
+  <label>Nota 4</label>
+  <input type="number" id="n4" min="0" max="20" placeholder="0 - 20" />
+
+  <label>Nota 5</label>
+  <input type="number" id="n5" min="0" max="20" placeholder="0 - 20" />
+
+  <p id="error">⚠️ Ingresa notas válidas entre 0 y 20.</p>
+
+  <div class="botones">
+    <button id="btn-calcular" onclick="calcular()">Calcular</button>
+    <button id="btn-limpiar" onclick="limpiar()">Limpiar</button>
+  </div>
+
+  <div id="resultado">
+    <p>Promedio final:</p>
+    <p class="promedio" id="res-num"></p>
+    <p id="res-estado"></p>
+  </div>
+</div>
+
+<script>
+  function calcular() {
+    var ids = ['n1', 'n2', 'n3', 'n4', 'n5'];
+    var notas = [];
+    var valido = true;
+
+    for (var i = 0; i < ids.length; i++) {
+      var val = parseFloat(document.getElementById(ids[i]).value);
+      if (isNaN(val) || val < 0 || val > 20) {
+        valido = false;
+        break;
+      }
+      notas.push(val);
+    }
+
+    if (!valido) {
+      document.getElementById('error').style.display = 'block';
+      document.getElementById('resultado').style.display = 'none';
+      return;
+    }
+
+    document.getElementById('error').style.display = 'none';
+
+    var promedio = (notas[0] + notas[1] + notas[2] + notas[3] + notas[4]) / 5;
+    var estado;
+
+    if (promedio >= 18) {
+      estado = '⭐ Excelente';
+    } else if (promedio >= 14) {
+      estado = '👍 Bueno';
+    } else if (promedio >= 11) {
+      estado = '📝 Regular';
+    } else {
+      estado = '❌ Malo';
+    }
+
+    document.getElementById('res-num').textContent = promedio.toFixed(2);
+    document.getElementById('res-estado').textContent = estado;
+    document.getElementById('resultado').style.display = 'block';
+  }
+
+  function limpiar() {
+    ['n1', 'n2', 'n3', 'n4', 'n5'].forEach(function(id) {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('resultado').style.display = 'none';
+    document.getElementById('error').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
